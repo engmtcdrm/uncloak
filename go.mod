@@ -1,6 +1,6 @@
 module github.com/engmtcdrm/uncloak
 
-go 1.26.11
+go 1.27.4
 
 require (
 	github.com/bmatcuk/doublestar/v4 v4.10.4
