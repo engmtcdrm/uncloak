@@ -1,3 +1,7 @@
-### Added
+### Changed
 
-- feat: added the flag `-s/--summary` to output a JSON summary of the coverage results to the specified file ([#38](https://github.com/engmtcdrm/uncloak/pull/38))
+- build: upgraded to Go 1.27 ([#51](https://github.com/engmtcdrm/uncloak/pull/51))
+
+### Fixed
+
+- fix: prevent uncovered lines from overriding covered lines in coverage map ([#50](https://github.com/engmtcdrm/uncloak/pull/50))

@@ -7,13 +7,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [v0.8.0] - 2026-12-05
+
 ### Changed
 
-- build: upgraded to Go 1.27 [#51](https://github.com/engmtcdrm/uncloak/pull/51)
+- build: upgraded to Go 1.27 ([#51](https://github.com/engmtcdrm/uncloak/pull/51))
 
 ### Fixed
 
-- fix: prevent uncovered lines from overriding covered lines in coverage map [#50](https://github.com/engmtcdrm/uncloak/pull/50)
+- fix: prevent uncovered lines from overriding covered lines in coverage map ([#50](https://github.com/engmtcdrm/uncloak/pull/50))
 
 ## [v0.7.0] - 2026-11-15
 
