@@ -10,6 +10,7 @@ import (
 	"github.com/engmtcdrm/uncloak/internal/config"
 	"github.com/engmtcdrm/uncloak/internal/gitdiff"
 	"github.com/engmtcdrm/uncloak/internal/gocover"
+	"github.com/engmtcdrm/uncloak/internal/styles"
 	"github.com/engmtcdrm/uncloak/internal/task"
 	"github.com/engmtcdrm/uncloak/internal/testing/testfiles"
 	"github.com/engmtcdrm/uncloak/internal/testing/testgit"
@@ -356,9 +357,9 @@ func Test_processFiles(t *testing.T) {
 
 		output := testfiles.ReadFileWithANSIStrip(t, stdoutFile.Name())
 
-		assert.Contains(t, output, "✓", "Captured output:\n%s", output)
-		assert.NotContains(t, output, "✗", "Captured output:\n%s", output)
-		assert.NotContains(t, output, "!", "Captured output:\n%s", output)
+		assert.Contains(t, output, styles.CheckmarkChar, "Captured output:\n%s", output)
+		assert.NotContains(t, output, styles.CrossChar, "Captured output:\n%s", output)
+		assert.NotContains(t, output, styles.ExclamationChar, "Captured output:\n%s", output)
 	})
 
 	t.Run("should return error if repository is not a git repository", func(t *testing.T) {
@@ -374,9 +375,9 @@ func Test_processFiles(t *testing.T) {
 		require.Nil(t, diff)
 
 		output := testfiles.ReadFileWithANSIStrip(t, stdoutFile.Name())
-		assert.NotContains(t, output, "✓", "Captured output:\n%s", output)
-		assert.Contains(t, output, "✗", "Captured output:\n%s", output)
-		assert.NotContains(t, output, "!", "Captured output:\n%s", output)
+		assert.NotContains(t, output, styles.CheckmarkChar, "Captured output:\n%s", output)
+		assert.Contains(t, output, styles.CrossChar, "Captured output:\n%s", output)
+		assert.NotContains(t, output, styles.ExclamationChar, "Captured output:\n%s", output)
 	})
 
 	t.Run("should print debug output if git diff fails before coverage starts", func(t *testing.T) {
@@ -396,9 +397,9 @@ func Test_processFiles(t *testing.T) {
 		require.Nil(t, diff)
 
 		output := testfiles.ReadFileWithANSIStrip(t, stdoutFile.Name())
-		assert.Contains(t, output, "✗", "Captured output:\n%s", output)
-		assert.NotContains(t, output, "✓", "Captured output:\n%s", output)
-		assert.NotContains(t, output, "!", "Captured output:\n%s", output)
+		assert.Contains(t, output, styles.CrossChar, "Captured output:\n%s", output)
+		assert.NotContains(t, output, styles.CheckmarkChar, "Captured output:\n%s", output)
+		assert.NotContains(t, output, styles.ExclamationChar, "Captured output:\n%s", output)
 		assert.NotEmpty(t, output)
 	})
 
@@ -423,9 +424,9 @@ func Test_processFiles(t *testing.T) {
 		require.Nil(t, diff)
 
 		output := testfiles.ReadFileWithANSIStrip(t, stdoutFile.Name())
-		assert.Contains(t, output, "✓", "Captured output:\n%s", output)
-		assert.Contains(t, output, "✗", "Captured output:\n%s", output)
-		assert.NotContains(t, output, "!", "Captured output:\n%s", output)
+		assert.Contains(t, output, styles.CheckmarkChar, "Captured output:\n%s", output)
+		assert.Contains(t, output, styles.CrossChar, "Captured output:\n%s", output)
+		assert.NotContains(t, output, styles.ExclamationChar, "Captured output:\n%s", output)
 		assert.Contains(t, output, "Git diff analysis command that ran:", "Captured output:\n%s", output)
 		assert.NotContains(t, output, "Go test coverage analysis command that ran:", "Captured output:\n%s", output)
 	})
@@ -462,9 +463,9 @@ func Test_runTaskGitDiff(t *testing.T) {
 
 		output := testfiles.ReadFileWithANSIStrip(t, stdoutFile.Name())
 
-		assert.Contains(t, output, "✓", "Captured output:\n%s", output)
-		assert.NotContains(t, output, "✗", "Captured output:\n%s", output)
-		assert.NotContains(t, output, "!", "Captured output:\n%s", output)
+		assert.Contains(t, output, styles.CheckmarkChar, "Captured output:\n%s", output)
+		assert.NotContains(t, output, styles.CrossChar, "Captured output:\n%s", output)
+		assert.NotContains(t, output, styles.ExclamationChar, "Captured output:\n%s", output)
 	})
 
 	t.Run("should return error if repository is not a git repository", func(t *testing.T) {
@@ -479,9 +480,9 @@ func Test_runTaskGitDiff(t *testing.T) {
 
 		output := testfiles.ReadFileWithANSIStrip(t, stdoutFile.Name())
 
-		assert.Contains(t, output, "✗", "Captured output:\n%s", output)
-		assert.NotContains(t, output, "✓", "Captured output:\n%s", output)
-		assert.NotContains(t, output, "!", "Captured output:\n%s", output)
+		assert.Contains(t, output, styles.CrossChar, "Captured output:\n%s", output)
+		assert.NotContains(t, output, styles.CheckmarkChar, "Captured output:\n%s", output)
+		assert.NotContains(t, output, styles.ExclamationChar, "Captured output:\n%s", output)
 	})
 
 	t.Run("should return error with warning if context is canceled", func(t *testing.T) {
@@ -498,9 +499,9 @@ func Test_runTaskGitDiff(t *testing.T) {
 
 		output := testfiles.ReadFileWithANSIStrip(t, stdoutFile.Name())
 
-		assert.Contains(t, output, "!", "Captured output:\n%s", output)
-		assert.NotContains(t, output, "✓", "Captured output:\n%s", output)
-		assert.NotContains(t, output, "✗", "Captured output:\n%s", output)
+		assert.Contains(t, output, styles.ExclamationChar, "Captured output:\n%s", output)
+		assert.NotContains(t, output, styles.CheckmarkChar, "Captured output:\n%s", output)
+		assert.NotContains(t, output, styles.CrossChar, "Captured output:\n%s", output)
 	})
 }
 
@@ -541,9 +542,9 @@ func Test_runTaskGoCoverage(t *testing.T) {
 
 		output := testfiles.ReadFileWithANSIStrip(t, stdoutFile.Name())
 
-		assert.Contains(t, output, "✓", "Captured output:\n%s", output)
-		assert.NotContains(t, output, "✗", "Captured output:\n%s", output)
-		assert.NotContains(t, output, "!", "Captured output:\n%s", output)
+		assert.Contains(t, output, styles.CheckmarkChar, "Captured output:\n%s", output)
+		assert.NotContains(t, output, styles.CrossChar, "Captured output:\n%s", output)
+		assert.NotContains(t, output, styles.ExclamationChar, "Captured output:\n%s", output)
 	})
 
 	t.Run("should return error if threshold is not met", func(t *testing.T) {
@@ -558,9 +559,9 @@ func Test_runTaskGoCoverage(t *testing.T) {
 
 		output := testfiles.ReadFileWithANSIStrip(t, stdoutFile.Name())
 
-		assert.Contains(t, output, "✗", "Captured output:\n%s", output)
-		assert.NotContains(t, output, "✓", "Captured output:\n%s", output)
-		assert.NotContains(t, output, "!", "Captured output:\n%s", output)
+		assert.Contains(t, output, styles.CrossChar, "Captured output:\n%s", output)
+		assert.NotContains(t, output, styles.CheckmarkChar, "Captured output:\n%s", output)
+		assert.NotContains(t, output, styles.ExclamationChar, "Captured output:\n%s", output)
 	})
 
 	t.Run("should return error with warning if context is canceled", func(t *testing.T) {
@@ -577,9 +578,9 @@ func Test_runTaskGoCoverage(t *testing.T) {
 
 		output := testfiles.ReadFileWithANSIStrip(t, stdoutFile.Name())
 
-		assert.Contains(t, output, "!", "Captured output:\n%s", output)
-		assert.NotContains(t, output, "✓", "Captured output:\n%s", output)
-		assert.NotContains(t, output, "✗", "Captured output:\n%s", output)
+		assert.Contains(t, output, styles.ExclamationChar, "Captured output:\n%s", output)
+		assert.NotContains(t, output, styles.CheckmarkChar, "Captured output:\n%s", output)
+		assert.NotContains(t, output, styles.CrossChar, "Captured output:\n%s", output)
 	})
 
 	t.Run("should return no error when code has no lines to test", func(t *testing.T) {
@@ -602,8 +603,8 @@ func Test_runTaskGoCoverage(t *testing.T) {
 
 		output := testfiles.ReadFileWithANSIStrip(t, stdoutFile.Name())
 
-		assert.Contains(t, output, "✓", "Captured output:\n%s", output)
-		assert.NotContains(t, output, "✗", "Captured output:\n%s", output)
-		assert.NotContains(t, output, "!", "Captured output:\n%s", output)
+		assert.Contains(t, output, styles.CheckmarkChar, "Captured output:\n%s", output)
+		assert.NotContains(t, output, styles.CrossChar, "Captured output:\n%s", output)
+		assert.NotContains(t, output, styles.ExclamationChar, "Captured output:\n%s", output)
 	})
 }

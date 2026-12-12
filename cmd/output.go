@@ -12,8 +12,8 @@ import (
 
 	pp "github.com/engmtcdrm/go-prettyprint"
 	"github.com/engmtcdrm/uncloak/internal/analyzer"
-	"github.com/engmtcdrm/uncloak/internal/colors"
 	"github.com/engmtcdrm/uncloak/internal/goast"
+	"github.com/engmtcdrm/uncloak/internal/styles"
 )
 
 const (
@@ -315,7 +315,7 @@ func outputUncoveredLines(report *analyzer.Report, outputFilePath string, linesO
 		defer outputFile.Close() //nolint:errcheck
 	}
 
-	fmt.Printf("%s\n\n", colors.LightGreen("Missing coverage:"))
+	fmt.Printf("%s\n\n", styles.LightGreen("Missing coverage:"))
 
 	uncoveredFiles := report.UncoveredFiles()
 

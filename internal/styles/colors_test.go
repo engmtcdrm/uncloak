@@ -1,4 +1,4 @@
-package colors
+package styles
 
 import (
 	"testing"

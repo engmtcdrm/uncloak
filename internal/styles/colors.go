@@ -1,6 +1,4 @@
-// Package colors provides utility functions for formatting text with different
-// colors.
-package colors
+package styles
 
 import (
 	"fmt"

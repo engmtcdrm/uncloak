@@ -5,9 +5,9 @@ import (
 	"fmt"
 
 	"github.com/engmtcdrm/uncloak/internal/analyzer"
-	"github.com/engmtcdrm/uncloak/internal/colors"
 	"github.com/engmtcdrm/uncloak/internal/config"
 	"github.com/engmtcdrm/uncloak/internal/header"
+	"github.com/engmtcdrm/uncloak/internal/styles"
 	"github.com/spf13/cobra"
 )
 
@@ -52,7 +52,7 @@ func (c *cmd) Run(cmd *cobra.Command, _ []string) error {
 
 	if c.verbose {
 		if len(report.CoverageProfile.RawTestOutput) > 0 {
-			fmt.Printf("%s\n\n", colors.LightGreen("Go Test Output:"))
+			fmt.Printf("%s\n\n", styles.LightGreen("Go Test Output:"))
 			fmt.Println(string(report.CoverageProfile.RawTestOutput))
 		}
 	}
@@ -66,8 +66,8 @@ func (c *cmd) Run(cmd *cobra.Command, _ []string) error {
 	}
 
 	fmt.Printf("New code coverage %s is equal to or above the minimum required %s\n",
-		colors.Greenf(floatFormat, report.CoveragePercent()),
-		colors.Greenf(floatFormat, cfg.CoverageThreshold),
+		styles.Greenf(floatFormat, report.CoveragePercent()),
+		styles.Greenf(floatFormat, cfg.CoverageThreshold),
 	)
 
 	return nil

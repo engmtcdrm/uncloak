@@ -11,7 +11,7 @@ import (
 
 	"github.com/engmtcdrm/go-ansi"
 	pp "github.com/engmtcdrm/go-prettyprint"
-	"github.com/engmtcdrm/uncloak/internal/colors"
+	"github.com/engmtcdrm/uncloak/internal/styles"
 	"golang.org/x/term"
 )
 
@@ -168,11 +168,11 @@ func styleTaskStatus(task *Task) (styledStatus string, styledDuration string) {
 
 	switch task.Status() {
 	case Finished:
-		return pp.Bold(colors.Green("✓")), colors.Green(styledDuration)
+		return styles.Checkmark, styles.Green(styledDuration)
 	case Error:
-		return pp.Bold(pp.Red("✗")), pp.Red(styledDuration)
+		return styles.Cross, pp.Red(styledDuration)
 	case Warning:
-		return pp.Bold(pp.Yellow("!")), pp.Yellow(styledDuration)
+		return styles.Exclamation, pp.Yellow(styledDuration)
 	default:
 		return " ", pp.Dim(styledDuration)
 	}
