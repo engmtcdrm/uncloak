@@ -3,18 +3,23 @@ package styles
 import pp "github.com/engmtcdrm/go-prettyprint"
 
 const (
-	CheckmarkChar   = "✓"
-	CrossChar       = "✗"
+	// CheckmarkChar is the character used for checkmarks.
+	CheckmarkChar = "✓"
+
+	// CrossChar is the character used for crosses.
+	CrossChar = "✗"
+
+	// ExclamationChar is the character used for exclamations.
 	ExclamationChar = "!"
 )
 
 var (
-	// [pp.Bold] and [Green] are applied to [CheckmarkChar].
+	// Checkmark is [pp.Bold] and [Green] are applied to [CheckmarkChar].
 	Checkmark = pp.Bold(Green(CheckmarkChar))
 
-	// [pp.Bold] and [pp.Red] are applied to [CrossChar].
+	// Cross is [pp.Bold] and [pp.Red] are applied to [CrossChar].
 	Cross = pp.Bold(pp.Red(CrossChar))
 
-	// [pp.Bold] and [pp.Yellow] are applied to [ExclamationChar].
+	// Exclamation is [pp.Bold] and [pp.Yellow] are applied to [ExclamationChar].
 	Exclamation = pp.Bold(pp.Yellow(ExclamationChar))
 )
