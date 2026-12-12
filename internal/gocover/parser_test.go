@@ -150,35 +150,31 @@ test.com/testmodule/file2.go:30.3,40.4 2 0
 		expectedReport := NewReport("", []byte{})
 		expectedReport.Profiles = []*Profile{
 			{
-				Profile: cover.Profile{
-					FileName: file1ModulePath,
-					Mode:     validMode,
-					Blocks: []cover.ProfileBlock{
-						{
-							StartLine: 10,
-							StartCol:  1,
-							EndLine:   20,
-							EndCol:    2,
-							NumStmt:   1,
-							Count:     1,
-						},
+				FileName: file1ModulePath,
+				Mode:     validMode,
+				Blocks: []cover.ProfileBlock{
+					{
+						StartLine: 10,
+						StartCol:  1,
+						EndLine:   20,
+						EndCol:    2,
+						NumStmt:   1,
+						Count:     1,
 					},
 				},
 				NoModuleFileName: file1,
 			},
 			{
-				Profile: cover.Profile{
-					FileName: file2ModulePath,
-					Mode:     validMode,
-					Blocks: []cover.ProfileBlock{
-						{
-							StartLine: 30,
-							StartCol:  3,
-							EndLine:   40,
-							EndCol:    4,
-							NumStmt:   2,
-							Count:     0,
-						},
+				FileName: file2ModulePath,
+				Mode:     validMode,
+				Blocks: []cover.ProfileBlock{
+					{
+						StartLine: 30,
+						StartCol:  3,
+						EndLine:   40,
+						EndCol:    4,
+						NumStmt:   2,
+						Count:     0,
 					},
 				},
 				NoModuleFileName: file2,
