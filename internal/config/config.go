@@ -10,6 +10,7 @@ import (
 	"fmt"
 	"io"
 	"os"
+	"path/filepath"
 	"slices"
 
 	"github.com/bmatcuk/doublestar/v4"
@@ -38,14 +39,15 @@ var (
 
 // Config represents the configuration of the uncloak application.
 type Config struct {
-	Version           int             `yaml:"version"`            // Version of the config file format.
-	Exclusions        []string        `yaml:"exclusions"`         // List of file patterns to exclude from analysis.
-	CoverageThreshold float64         `yaml:"coverage-threshold"` // Minimum coverage threshold.
-	GoTestOptions     gocover.Options `yaml:"go-test"`            // Go test options for coverage analysis.
+	Version           int             `yaml:"version"`              // Version of the config file format.
+	CoverageThreshold float64         `yaml:"coverage-threshold"`   // Minimum coverage threshold.
+	GoTestOptions     gocover.Options `yaml:"go-test"`              // Go test options for coverage analysis.
+	Exclusions        []string        `yaml:"exclusions,omitempty"` // List of file patterns to exclude from analysis.
 
-	Debug          bool            // Not configurable via YAML, used for enabling debug output.
-	CoverageFile   string          // Not configurable via YAML, used for specifying the Go coverage file path.
-	GitDiffOptions gitdiff.Options // Not configurable via YAML, Git-related configuration.
+	CoverageFile   string          `yaml:"-"` // CoverageFile is used for specifying the Go coverage file path.
+	Debug          bool            `yaml:"-"` // Debug is used for enabling debug output.
+	GitDiffOptions gitdiff.Options `yaml:"-"` // GitDiffOptions is used for Git-related configuration.
+	Path           string          `yaml:"-"` // Path is used for specifying the config file path.
 }
 
 // ValidationError represents an error related to the configuration validation.
@@ -87,10 +89,23 @@ func Load() (*Config, error) {
 			return nil, err
 		}
 
-		return load(bytes.NewReader(data))
+		path, err := filepath.Abs(name)
+		if err != nil {
+			return nil, err
+		}
+
+		cfg, err := load(bytes.NewReader(data))
+		if err != nil {
+			return nil, err
+		}
+
+		cfg.Path = path
+
+		return cfg, nil
 	}
 
 	cfg := DefaultConfig
+
 	return &cfg, nil
 }
 
