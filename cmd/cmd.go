@@ -30,14 +30,8 @@ type cmd struct {
 func (c *cmd) Run(cmd *cobra.Command, _ []string) error {
 	header.PrintHeader()
 
-	cfg, err := config.Load()
+	cfg, err := c.loadConfig(cmd)
 	if err != nil {
-		return err
-	}
-
-	c.handleFlags(cfg, cmd)
-
-	if err := config.Validate(cfg); err != nil {
 		return err
 	}
 
@@ -81,6 +75,32 @@ func (c *cmd) ValidateFlags(cmd *cobra.Command, _ []string) error {
 	}
 
 	return nil
+}
+
+// loadConfig loads the configuration file, if available, and applies any
+// command-line flags that were set. It validates the configuration and outputs
+// it if debug mode is enabled.
+func (c *cmd) loadConfig(cmd *cobra.Command) (*config.Config, error) {
+	cfg, err := config.Load()
+	if err != nil {
+		return nil, err
+	}
+
+	if cfg.Path != "" {
+		fmt.Printf("%s Configuration file %s loaded\n", styles.Checkmark, styles.Green(cfg.Path))
+	}
+
+	c.handleFlags(cfg, cmd)
+
+	if err := config.Validate(cfg); err != nil {
+		return nil, err
+	}
+
+	if err := outputConfig(cfg); err != nil {
+		return nil, err
+	}
+
+	return cfg, nil
 }
 
 // handleFlags updates the configuration based on the command-line flags that
