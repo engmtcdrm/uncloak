@@ -12,8 +12,10 @@ import (
 
 	pp "github.com/engmtcdrm/go-prettyprint"
 	"github.com/engmtcdrm/uncloak/internal/analyzer"
+	"github.com/engmtcdrm/uncloak/internal/config"
 	"github.com/engmtcdrm/uncloak/internal/goast"
 	"github.com/engmtcdrm/uncloak/internal/styles"
+	"github.com/goccy/go-yaml"
 )
 
 const (
@@ -205,6 +207,25 @@ func formatUncoveredLine(maxLineDigits int, lineNbr int, lineContent string) str
 		pp.Boldf("%*d", maxLineDigits, lineNbr),
 		pp.Redf(" %s %s", lineSeparator, lineContent),
 	)
+}
+
+// outputConfig prints the configuration settings if debug mode is enabled.
+func outputConfig(cfg *config.Config) error {
+	if cfg.Debug {
+		if cfg.Path != "" {
+			fmt.Println()
+		}
+
+		fmt.Printf("Configuration Settings:\n\n")
+		data, err := yaml.MarshalWithOptions(cfg, yaml.IndentSequence(true))
+		if err != nil {
+			return err
+		}
+
+		fmt.Printf("%s\n", pp.Cyan(string(data)))
+	}
+
+	return nil
 }
 
 // outputSummary writes a summary of the coverage report to the specified output
