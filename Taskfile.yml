@@ -55,6 +55,5 @@ tasks:
   upgrade-packages:
     desc: Upgrade Go module dependencies to their latest versions
     cmds:
-      - go get -u ./...
+      - go get -u -t ./...
       - go mod tidy
-    silent: true
