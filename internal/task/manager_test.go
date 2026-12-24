@@ -7,8 +7,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/engmtcdrm/go-ansi"
-	pp "github.com/engmtcdrm/go-prettyprint"
+	"github.com/engmtcdrm/go-ansi/v2"
+	pp "github.com/engmtcdrm/go-prettyprint/v2"
 	"github.com/engmtcdrm/uncloak/internal/colors"
 	"github.com/engmtcdrm/uncloak/internal/testing/testutils"
 	"github.com/stretchr/testify/assert"

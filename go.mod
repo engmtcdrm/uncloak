@@ -5,8 +5,8 @@ go 1.27.5
 require (
 	github.com/bmatcuk/doublestar/v4 v4.10.7
 	github.com/creack/pty v1.1.24
-	github.com/engmtcdrm/go-ansi v1.1.0
-	github.com/engmtcdrm/go-prettyprint v1.2.2
+	github.com/engmtcdrm/go-ansi/v2 v2.0.0
+	github.com/engmtcdrm/go-prettyprint/v2 v2.0.1
 	github.com/goccy/go-yaml v1.19.2
 	github.com/google/uuid v1.6.0
 	github.com/spf13/cobra v1.10.2
