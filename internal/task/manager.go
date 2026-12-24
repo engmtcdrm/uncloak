@@ -9,8 +9,8 @@ import (
 	"time"
 	"unicode/utf8"
 
-	"github.com/engmtcdrm/go-ansi"
-	pp "github.com/engmtcdrm/go-prettyprint"
+	"github.com/engmtcdrm/go-ansi/v2"
+	pp "github.com/engmtcdrm/go-prettyprint/v2"
 	"github.com/engmtcdrm/uncloak/internal/colors"
 	"golang.org/x/term"
 )

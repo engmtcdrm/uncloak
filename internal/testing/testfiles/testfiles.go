@@ -5,7 +5,7 @@ import (
 	"path/filepath"
 	"testing"
 
-	"github.com/engmtcdrm/go-ansi"
+	"github.com/engmtcdrm/go-ansi/v2"
 	"github.com/stretchr/testify/require"
 )
 
