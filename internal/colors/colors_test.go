@@ -3,6 +3,7 @@ package colors
 import (
 	"testing"
 
+	"github.com/engmtcdrm/go-ansi/v2"
 	"github.com/stretchr/testify/require"
 )
 
@@ -10,7 +11,7 @@ import (
 func Test_LightGreen(t *testing.T) {
 	text := "Hello, World!"
 	coloredText := LightGreen(text)
-	expected := "\x1b[38;2;169;209;61mHello, World!\x1b[0m"
+	expected := "\x1b[38;2;169;209;61mHello, World!" + ansi.ResetFg
 	require.Equal(t, expected, coloredText)
 }
 
@@ -18,7 +19,7 @@ func Test_LightGreen(t *testing.T) {
 func Test_Green(t *testing.T) {
 	text := "Hello, World!"
 	coloredText := Green(text)
-	expected := "\x1b[38;2;97;179;79mHello, World!\x1b[0m"
+	expected := "\x1b[38;2;97;179;79mHello, World!" + ansi.ResetFg
 	require.Equal(t, expected, coloredText)
 }
 
@@ -26,7 +27,7 @@ func Test_Green(t *testing.T) {
 func Test_Greenf(t *testing.T) {
 	text := "Hello, World!"
 	coloredText := Greenf("%s", text)
-	expected := "\x1b[38;2;97;179;79mHello, World!\x1b[0m"
+	expected := "\x1b[38;2;97;179;79mHello, World!" + ansi.ResetFg
 	require.Equal(t, expected, coloredText)
 }
 
@@ -34,7 +35,7 @@ func Test_Greenf(t *testing.T) {
 func Test_MediumGreen(t *testing.T) {
 	text := "Hello, World!"
 	coloredText := MediumGreen(text)
-	expected := "\x1b[38;2;62;139;69mHello, World!\x1b[0m"
+	expected := "\x1b[38;2;62;139;69mHello, World!" + ansi.ResetFg
 	require.Equal(t, expected, coloredText)
 }
 
@@ -42,6 +43,6 @@ func Test_MediumGreen(t *testing.T) {
 func Test_DarkGreen(t *testing.T) {
 	text := "Hello, World!"
 	coloredText := DarkGreen(text)
-	expected := "\x1b[38;2;51;87;59mHello, World!\x1b[0m"
+	expected := "\x1b[38;2;51;87;59mHello, World!" + ansi.ResetFg
 	require.Equal(t, expected, coloredText)
 }
