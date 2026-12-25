@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- feat: added config files to git diff analysis to allow for coverage checks on configuration changes ([#54](https://github.com/engmtcdrm/uncloak/pull/54))
+
 ## [v0.8.0] - 2026-12-05
 
 ### Changed
