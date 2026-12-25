@@ -135,6 +135,11 @@ func Validate(cfg *Config) error {
 	return nil
 }
 
+// ValidFilenames returns the configuration filenames in discovery order.
+func ValidFilenames() []string {
+	return slices.Clone(validFilenames)
+}
+
 // load reads the configuration from the provided reader and returns a [Config]
 // struct. If the configuration is invalid, it returns an error.
 func load(r *bytes.Reader) (*Config, error) {

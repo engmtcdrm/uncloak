@@ -75,8 +75,15 @@ func Test_cmdArgsToString(t *testing.T) {
 	})
 
 	t.Run("should return a space-separated string for multiple arguments", func(t *testing.T) {
+		expected := "git diff --cached"
 		result := cmdArgsToString([]string{"git", "diff", "--cached"})
-		require.Equal(t, "git diff --cached", result)
+		require.Equal(t, expected, result)
+	})
+
+	t.Run("should quote all pathspecs", func(t *testing.T) {
+		expected := "git diff main -- '*.go' '.uncloak.yml'"
+		result := cmdArgsToString([]string{"git", "diff", "main", "--", "*.go", ".uncloak.yml"})
+		require.Equal(t, expected, result)
 	})
 }
 

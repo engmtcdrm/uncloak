@@ -6,9 +6,10 @@ import (
 	"errors"
 	"fmt"
 	"path/filepath"
+	"slices"
 	"sort"
 
-	pp "github.com/engmtcdrm/go-prettyprint"
+	pp "github.com/engmtcdrm/go-prettyprint/v2"
 
 	"github.com/engmtcdrm/uncloak/internal/config"
 	"github.com/engmtcdrm/uncloak/internal/gitdiff"
@@ -177,7 +178,13 @@ func processFiles(cfg *config.Config) (*gocover.Profile, *gitdiff.Results, error
 	tm := task.NewManager()
 	tm.Start()
 
-	diff, diffErr := runTaskGitDiff(ctx, tm, cfg.GitDiffOptions)
+	// Add valid configuration filenames to the additional file filters for Git
+	// diff analysis. We want to ensure that changes to valid configuration
+	// files are included when changes are made to them.
+	diffOpts := cfg.GitDiffOptions
+	diffOpts.AdditionalFileFilters = slices.Concat(diffOpts.AdditionalFileFilters, config.ValidFilenames())
+
+	diff, diffErr := runTaskGitDiff(ctx, tm, diffOpts)
 	if diffErr != nil {
 		tm.Finish()
 

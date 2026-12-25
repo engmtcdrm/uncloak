@@ -3,7 +3,7 @@ package styles
 import (
 	"fmt"
 
-	pp "github.com/engmtcdrm/go-prettyprint"
+	pp "github.com/engmtcdrm/go-prettyprint/v2"
 )
 
 // LightGreen returns the input text formatted with a light green color.

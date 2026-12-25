@@ -4,7 +4,7 @@ import (
 	"errors"
 	"fmt"
 
-	pp "github.com/engmtcdrm/go-prettyprint"
+	pp "github.com/engmtcdrm/go-prettyprint/v2"
 )
 
 var (

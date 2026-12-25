@@ -2,6 +2,7 @@ package analyzer
 
 import (
 	"context"
+	"fmt"
 	"os"
 	"path/filepath"
 	"runtime"
@@ -430,6 +431,38 @@ func Test_processFiles(t *testing.T) {
 		assert.Contains(t, output, "Git diff analysis command that ran:", "Captured output:\n%s", output)
 		assert.NotContains(t, output, "Go test coverage analysis command that ran:", "Captured output:\n%s", output)
 	})
+
+	t.Run("should return early if there are only unrelated changes", func(t *testing.T) {
+		repoDir, _ := testrepo.InitWithFileCopy(t.Context(), t)
+		testfiles.CreateFile(t, filepath.Join(repoDir, "README.md"), "changed\n")
+
+		cfg := config.DefaultConfig
+		cfg.GitDiffOptions.TargetRef = testrepo.NewBranchName
+		profile, diff, err := processFiles(&cfg)
+
+		require.NoError(t, err)
+		require.Nil(t, profile)
+		require.Nil(t, diff)
+	})
+
+	for _, filename := range config.ValidFilenames() {
+		t.Run(fmt.Sprintf("should process files when change is made to config file %s", filename), func(t *testing.T) {
+			repoDir, _ := testrepo.InitWithFileCopy(t.Context(), t)
+			testfiles.CreateFile(t, filepath.Join(repoDir, filename), "version: 0\ncoverage-threshold: 75\n")
+			testgit.RunGit(t.Context(), t, []string{"add", "--", filename}, repoDir)
+
+			cfg := config.DefaultConfig
+			cfg.GitDiffOptions.TargetRef = testrepo.NewBranchName
+			profile, diff, err := processFiles(&cfg)
+
+			require.NoError(t, err)
+			require.NotNil(t, profile)
+			require.NotEmpty(t, profile.Command)
+			require.NotNil(t, diff)
+			require.Empty(t, diff.Files())
+			require.Empty(t, cfg.GitDiffOptions.AdditionalFileFilters)
+		})
+	}
 }
 
 // Tests for [runTaskGitDiff] function.

@@ -41,4 +41,23 @@ func Test_optionsToArgs(t *testing.T) {
 		require.Len(t, args, len(expectedArgs))
 		require.Equal(t, strings.Join(expectedArgs, " "), strings.Join(args, " "))
 	})
+
+	t.Run("should append additional file filters", func(t *testing.T) {
+		additionalFileFilters := []string{"file1.yml", "file2.yml"}
+
+		opts := Options{
+			TargetRef:             OriginMain,
+			AdditionalFileFilters: additionalFileFilters,
+		}
+
+		expected := []string{
+			mergeBaseFlag, unifiedFlag, OriginMain, pathSpecSeparator,
+		}
+		expected = append(expected, goFileFilters...)
+		expected = append(expected, additionalFileFilters...)
+
+		args := optionsToArgs(opts)
+
+		require.Equal(t, expected, args)
+	})
 }

@@ -10,8 +10,10 @@ tasks:
     desc: Build the application
     cmds:
       - echo "Size before build:"
-      - ls -la {{.APP}}
-      - ls -lh {{.APP}}
+      - cmd: ls -la {{.APP}}
+        ignore_error: true
+      - cmd: ls -lh {{.APP}}
+        ignore_error: true
       - CGO_ENABLED=0 go build --ldflags "-s -w"
       - echo -e "\nSize after build:"
       - ls -la {{.APP}}
@@ -27,12 +29,13 @@ tasks:
     cmds:
       - echo "Running golangci-lint..."
       - golangci-lint run --timeout 5m
-    silent: true
+  lint-test:
+    - task: lint
+    - task: test
   test:
     desc: Run tests
     cmds:
       - go test ./...
-    silent: true
   test-cover:
     desc: Run tests with coverage
     cmds:
@@ -55,6 +58,5 @@ tasks:
   upgrade-packages:
     desc: Upgrade Go module dependencies to their latest versions
     cmds:
-      - go get -u ./...
+      - go get -u -t ./...
       - go mod tidy
-    silent: true
