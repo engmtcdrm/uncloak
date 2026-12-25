@@ -24,7 +24,8 @@ var (
 
 // Options represents the configuration options for the git diff command.
 type Options struct {
-	TargetRef string // Target ref for git diff, e.g., "origin/main" or commit hash.
+	TargetRef             string   // Target ref for git diff, e.g., "origin/main" or commit hash.
+	AdditionalFileFilters []string // Additional Git pathspecs to include in the diff.
 }
 
 // optionsToArgs converts the Options struct into a slice of command-line
@@ -41,6 +42,7 @@ func optionsToArgs(opts Options) []string {
 
 	args = append(args, opts.TargetRef, pathSpecSeparator)
 	args = append(args, goFileFilters...)
+	args = append(args, opts.AdditionalFileFilters...)
 
 	return args
 }
