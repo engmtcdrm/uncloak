@@ -261,6 +261,18 @@ func Test_Validate(t *testing.T) {
 	})
 }
 
+// Tests for [ValidFilenames] function.
+func Test_ValidFilenames(t *testing.T) {
+	t.Run("should return a copy of validFilenames", func(t *testing.T) {
+		filenames := ValidFilenames()
+		require.Equal(t, validFilenames, filenames)
+
+		// Ensure that modifying the returned slice does not affect the original
+		filenames[0] = "modified"
+		require.NotEqual(t, validFilenames, filenames)
+	})
+}
+
 // Tests for [load] function.
 func Test_load(t *testing.T) {
 	t.Run("should return error for empty reader", func(t *testing.T) {
