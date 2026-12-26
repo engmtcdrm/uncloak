@@ -1,10 +1,6 @@
-// Package colors provides utility functions for formatting text with different
-// colors.
-package colors
+package styles
 
 import (
-	"fmt"
-
 	pp "github.com/engmtcdrm/go-prettyprint/v2"
 )
 
@@ -21,7 +17,7 @@ func Green(a ...any) string {
 // Greenf returns the input text formatted with a green color using the
 // specified format.
 func Greenf(format string, a ...any) string {
-	return pp.Fg24Bit(97, 179, 79, fmt.Sprintf(format, a...))
+	return pp.Fg24Bitf(97, 179, 79, format, a...)
 }
 
 // MediumGreen returns the input text formatted with a medium green color.

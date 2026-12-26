@@ -57,7 +57,7 @@ func Test_Config_IsExclusionFile(t *testing.T) {
 func Test_Load(t *testing.T) {
 	t.Run("should load valid config file", func(t *testing.T) {
 		tempDir := t.TempDir()
-		_ = testconfig.CreateConfigFile(t, tempDir, testconfig.ValidYaml)
+		configPath := testconfig.CreateConfigFile(t, tempDir, testconfig.ValidYaml)
 
 		expectedConfig := &Config{
 			Version:           0,
@@ -65,6 +65,7 @@ func Test_Load(t *testing.T) {
 			Exclusions:        []string{"main.go", "**/internal/**"},
 			GitDiffOptions:    DefaultConfig.GitDiffOptions, // Default value should be set
 			GoTestOptions:     DefaultConfig.GoTestOptions,  // Default value should be set
+			Path:              configPath,
 		}
 
 		t.Chdir(tempDir)
@@ -76,7 +77,7 @@ func Test_Load(t *testing.T) {
 
 	t.Run("should load go-test options from yaml", func(t *testing.T) {
 		tempDir := t.TempDir()
-		_ = testconfig.CreateConfigFile(t, tempDir, testconfig.ValidGoTestOptionsYaml)
+		configPath := testconfig.CreateConfigFile(t, tempDir, testconfig.ValidGoTestOptionsYaml)
 
 		expectedConfig := &Config{
 			Version:           0,
@@ -87,6 +88,7 @@ func Test_Load(t *testing.T) {
 				Verbose: true,
 			},
 			GitDiffOptions: DefaultConfig.GitDiffOptions,
+			Path:           configPath,
 		}
 
 		t.Chdir(tempDir)
@@ -100,10 +102,12 @@ func Test_Load(t *testing.T) {
 		tempDir := t.TempDir()
 		t.Chdir(tempDir)
 
+		expectedConfig := DefaultConfig
+
 		cfg, err := Load()
 		require.NoError(t, err)
 		require.NotNil(t, cfg)
-		require.Equal(t, &DefaultConfig, cfg)
+		require.Equal(t, &expectedConfig, cfg)
 	})
 
 	t.Run("should return error on unreadable config file", func(t *testing.T) {

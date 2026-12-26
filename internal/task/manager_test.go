@@ -9,7 +9,7 @@ import (
 
 	"github.com/engmtcdrm/go-ansi/v2"
 	pp "github.com/engmtcdrm/go-prettyprint/v2"
-	"github.com/engmtcdrm/uncloak/internal/colors"
+	"github.com/engmtcdrm/uncloak/internal/styles"
 	"github.com/engmtcdrm/uncloak/internal/testing/testutils"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
@@ -310,7 +310,7 @@ func Test_formatTaskStatus(t *testing.T) {
 		task.Start()
 		task.Finish()
 
-		expectedStatus := fmt.Sprintf("%s %s %s\n", pp.Bold(colors.Green("✓")), "Test task", colors.Green(pp.Bold(task.Duration())))
+		expectedStatus := fmt.Sprintf("%s %s %s\n", styles.Checkmark, "Test task", styles.Green(pp.Bold(task.Duration())))
 		formattedStatus := formatTaskStatus(task, 80)
 		assert.Equal(t, expectedStatus, formattedStatus)
 	})
@@ -345,8 +345,8 @@ func Test_renderTasks(t *testing.T) {
 		tasks := []*Task{task1, task2}
 		rendered := renderTasks(tasks, 2, 80)
 
-		expectedStatus1 := fmt.Sprintf("%s %s %s\n", pp.Bold(colors.Green("✓")), "Test task 1", colors.Green(pp.Bold(task1.Duration())))
-		expectedStatus2 := fmt.Sprintf("%s %s %s\n", pp.Bold(colors.Green("✓")), "Test task 2", colors.Green(pp.Bold(task2.Duration())))
+		expectedStatus1 := fmt.Sprintf("%s %s %s\n", styles.Checkmark, "Test task 1", styles.Green(pp.Bold(task1.Duration())))
+		expectedStatus2 := fmt.Sprintf("%s %s %s\n", styles.Checkmark, "Test task 2", styles.Green(pp.Bold(task2.Duration())))
 		expectedRendered := ansi.CursorUp(2) + ansi.ClearFromCursorToEndScreen + expectedStatus1 + expectedStatus2
 
 		assert.Equal(t, expectedRendered, rendered)
@@ -375,8 +375,8 @@ func Test_styleTaskStatus(t *testing.T) {
 		task.Start()
 		task.Finish()
 
-		expectedStatus := pp.Bold(colors.Green("✓"))
-		expectedDuration := colors.Green(pp.Bold(task.Duration()))
+		expectedStatus := styles.Checkmark
+		expectedDuration := styles.Green(pp.Bold(task.Duration()))
 		styledStatus, styledDuration := styleTaskStatus(task)
 		assert.Equal(t, expectedStatus, styledStatus)
 		assert.Equal(t, expectedDuration, styledDuration)
@@ -387,7 +387,7 @@ func Test_styleTaskStatus(t *testing.T) {
 		task.Start()
 		task.Error()
 
-		expectedStatus := pp.Bold(pp.Red("✗"))
+		expectedStatus := styles.Cross
 		expectedDuration := pp.Red(pp.Bold(task.Duration()))
 		styledStatus, styledDuration := styleTaskStatus(task)
 		assert.Equal(t, expectedStatus, styledStatus)
@@ -399,7 +399,7 @@ func Test_styleTaskStatus(t *testing.T) {
 		task.Start()
 		task.Warning()
 
-		expectedStatus := pp.Bold(pp.Yellow("!"))
+		expectedStatus := styles.Exclamation
 		expectedDuration := pp.Yellow(pp.Bold(task.Duration()))
 		styledStatus, styledDuration := styleTaskStatus(task)
 		assert.Equal(t, expectedStatus, styledStatus)

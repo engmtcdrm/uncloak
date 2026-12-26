@@ -7,6 +7,7 @@ import (
 	"path/filepath"
 	"testing"
 
+	"github.com/engmtcdrm/go-ansi/v2"
 	"github.com/engmtcdrm/uncloak/internal/config"
 	"github.com/engmtcdrm/uncloak/internal/gitdiff"
 	"github.com/engmtcdrm/uncloak/internal/testing/testconfig"
@@ -19,6 +20,37 @@ import (
 
 // Tests for [cmd.Run] function.
 func Test_cmd_Run(t *testing.T) {
+	t.Run("should report the loaded configuration file", func(t *testing.T) {
+		tempDir := t.TempDir()
+		configPath := testconfig.CreateConfigFile(t, tempDir, testconfig.ValidYaml)
+		t.Chdir(tempDir)
+		stdoutFile := testutils.SetStdout(t)
+		c := &cmd{coverageThreshold: -1}
+		localRootCmd := newRootCmd()
+		require.NoError(t, localRootCmd.Flags().Set("coverage-threshold", "-1"))
+
+		err := c.Run(localRootCmd, nil)
+		require.ErrorContains(t, err, "coverage-threshold must be between 0 and 100")
+		output, err := os.ReadFile(stdoutFile.Name())
+		require.NoError(t, err)
+		require.Contains(t, ansi.Strip(string(output)), "Configuration file "+configPath+" loaded")
+	})
+
+	t.Run("should not report configuration when no file exists", func(t *testing.T) {
+		t.Chdir(t.TempDir())
+		stdoutFile := testutils.SetStdout(t)
+		c := &cmd{coverageThreshold: -1}
+		localRootCmd := newRootCmd()
+		require.NoError(t, localRootCmd.Flags().Set("coverage-threshold", "-1"))
+
+		err := c.Run(localRootCmd, nil)
+		require.ErrorContains(t, err, "coverage-threshold must be between 0 and 100")
+		output, err := os.ReadFile(stdoutFile.Name())
+		require.NoError(t, err)
+		require.NotContains(t, string(output), "config")
+		require.NotContains(t, string(output), "Configuration")
+	})
+
 	t.Run("should run the command without error when in git repository", func(t *testing.T) {
 		_, _ = testrepo.InitWithFileCopy(t.Context(), t)
 		c := &cmd{}
