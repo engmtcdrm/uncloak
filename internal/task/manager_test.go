@@ -310,7 +310,7 @@ func Test_formatTaskStatus(t *testing.T) {
 		task.Start()
 		task.Finish()
 
-		expectedStatus := fmt.Sprintf("%s %s %s\n", styles.Checkmark, "Test task", styles.Green(pp.Bold(task.Duration())))
+		expectedStatus := fmt.Sprintf("%s %s %s\n", styles.Checkmark, "Test task", styles.GreenBold(task.Duration()))
 		formattedStatus := formatTaskStatus(task, 80)
 		assert.Equal(t, expectedStatus, formattedStatus)
 	})
@@ -345,8 +345,8 @@ func Test_renderTasks(t *testing.T) {
 		tasks := []*Task{task1, task2}
 		rendered := renderTasks(tasks, 2, 80)
 
-		expectedStatus1 := fmt.Sprintf("%s %s %s\n", styles.Checkmark, "Test task 1", styles.Green(pp.Bold(task1.Duration())))
-		expectedStatus2 := fmt.Sprintf("%s %s %s\n", styles.Checkmark, "Test task 2", styles.Green(pp.Bold(task2.Duration())))
+		expectedStatus1 := fmt.Sprintf("%s %s %s\n", styles.Checkmark, "Test task 1", styles.GreenBold(task1.Duration()))
+		expectedStatus2 := fmt.Sprintf("%s %s %s\n", styles.Checkmark, "Test task 2", styles.GreenBold(task2.Duration()))
 		expectedRendered := ansi.CursorUp(2) + ansi.ClearFromCursorToEndScreen + expectedStatus1 + expectedStatus2
 
 		assert.Equal(t, expectedRendered, rendered)
@@ -364,7 +364,7 @@ func Test_styleTaskStatus(t *testing.T) {
 		task.SetStatus(Started)
 
 		expectedStatus := " "
-		expectedDuration := pp.Dim(pp.Bold(task.Duration()))
+		expectedDuration := styles.DimBold(task.Duration())
 		styledStatus, styledDuration := styleTaskStatus(task)
 		assert.Equal(t, expectedStatus, styledStatus)
 		assert.Equal(t, expectedDuration, styledDuration)
@@ -376,7 +376,7 @@ func Test_styleTaskStatus(t *testing.T) {
 		task.Finish()
 
 		expectedStatus := styles.Checkmark
-		expectedDuration := styles.Green(pp.Bold(task.Duration()))
+		expectedDuration := styles.GreenBold(task.Duration())
 		styledStatus, styledDuration := styleTaskStatus(task)
 		assert.Equal(t, expectedStatus, styledStatus)
 		assert.Equal(t, expectedDuration, styledDuration)
@@ -388,7 +388,7 @@ func Test_styleTaskStatus(t *testing.T) {
 		task.Error()
 
 		expectedStatus := styles.Cross
-		expectedDuration := pp.Red(pp.Bold(task.Duration()))
+		expectedDuration := styles.RedBold(task.Duration())
 		styledStatus, styledDuration := styleTaskStatus(task)
 		assert.Equal(t, expectedStatus, styledStatus)
 		assert.Equal(t, expectedDuration, styledDuration)
@@ -400,7 +400,7 @@ func Test_styleTaskStatus(t *testing.T) {
 		task.Warning()
 
 		expectedStatus := styles.Exclamation
-		expectedDuration := pp.Yellow(pp.Bold(task.Duration()))
+		expectedDuration := styles.YellowBold(task.Duration())
 		styledStatus, styledDuration := styleTaskStatus(task)
 		assert.Equal(t, expectedStatus, styledStatus)
 		assert.Equal(t, expectedDuration, styledDuration)

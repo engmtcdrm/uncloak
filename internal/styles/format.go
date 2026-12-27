@@ -1,6 +1,10 @@
 package styles
 
-import pp "github.com/engmtcdrm/go-prettyprint/v2"
+import (
+	"fmt"
+
+	pp "github.com/engmtcdrm/go-prettyprint/v2"
+)
 
 const (
 	// CheckmarkChar is the character used for checkmarks.
@@ -14,12 +18,17 @@ const (
 )
 
 var (
-	// Checkmark is [pp.Bold] and [Green] are applied to [CheckmarkChar].
-	Checkmark = pp.Format(CheckmarkChar, pp.Bold, pp.Green)
+	// Checkmark is [CheckmarkChar] formatted with [GreenBold].
+	Checkmark = GreenBold(CheckmarkChar)
 
-	// Cross is [pp.Bold] and [pp.Red] are applied to [CrossChar].
-	Cross = pp.Format(CrossChar, pp.Bold, pp.Red)
+	// Cross is [CrossChar] formatted with [RedBold].
+	Cross = RedBold(CrossChar)
 
-	// Exclamation is [pp.Bold] and [pp.Yellow] are applied to [ExclamationChar].
-	Exclamation = pp.Format(ExclamationChar, pp.Bold, pp.Yellow)
+	// Exclamation is [ExclamationChar] formatted with [YellowBold].
+	Exclamation = YellowBold(ExclamationChar)
 )
+
+// DimBold returns the input text formatted with dim and bold styles.
+func DimBold(a ...any) string {
+	return pp.Format(fmt.Sprint(a...), pp.Dim, pp.Bold)
+}

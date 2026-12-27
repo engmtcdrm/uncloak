@@ -87,7 +87,10 @@ func (c *cmd) loadConfig(cmd *cobra.Command) (*config.Config, error) {
 	}
 
 	if cfg.Path != "" {
-		fmt.Printf("%s Configuration file %s loaded\n", styles.Checkmark, styles.Green(cfg.Path))
+		fmt.Printf("%s Loaded configuration file %s\n",
+			styles.Checkmark,
+			styles.GreenBold(cfg.Path),
+		)
 	}
 
 	c.handleFlags(cfg, cmd)

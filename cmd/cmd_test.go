@@ -33,7 +33,7 @@ func Test_cmd_Run(t *testing.T) {
 		require.ErrorContains(t, err, "coverage-threshold must be between 0 and 100")
 		output, err := os.ReadFile(stdoutFile.Name())
 		require.NoError(t, err)
-		require.Contains(t, ansi.Strip(string(output)), "Configuration file "+configPath+" loaded")
+		require.Contains(t, ansi.Strip(string(output)), "Loaded configuration file "+configPath)
 	})
 
 	t.Run("should not report configuration when no file exists", func(t *testing.T) {
