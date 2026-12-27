@@ -27,7 +27,6 @@ tasks:
   lint:
     desc: Run linters
     cmds:
-      - echo "Running golangci-lint..."
       - golangci-lint run --timeout 5m
   lint-test:
     - task: lint
