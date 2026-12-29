@@ -3,6 +3,7 @@ package config
 import (
 	"bytes"
 	"fmt"
+	"math"
 	"os"
 	"os/user"
 	"runtime"
@@ -10,6 +11,7 @@ import (
 	"testing"
 	"time"
 
+	"github.com/engmtcdrm/uncloak/internal/config/validate"
 	"github.com/engmtcdrm/uncloak/internal/gocover"
 	"github.com/engmtcdrm/uncloak/internal/testing/testconfig"
 	"github.com/stretchr/testify/require"
@@ -131,44 +133,52 @@ func Test_Load(t *testing.T) {
 		t.Chdir(tempDir)
 		cfg, err := Load()
 		require.Error(t, err)
-		require.Nil(t, cfg)
+		require.ErrorIs(t, err, os.ErrPermission)
+		require.NotEmpty(t, cfg)
+		require.Equal(t, configFilePath, cfg.Path)
 	})
 
 	t.Run("should return error on invalid YAML", func(t *testing.T) {
 		tempDir := t.TempDir()
-		_ = testconfig.CreateConfigFile(t, tempDir, testconfig.InvalidUnknownFieldYaml)
+		configFilePath := testconfig.CreateConfigFile(t, tempDir, testconfig.InvalidUnknownFieldYaml)
 
 		t.Chdir(tempDir)
 		cfg, err := Load()
 		require.Error(t, err)
-		require.Nil(t, cfg)
+		require.NotEmpty(t, cfg)
+		require.Equal(t, configFilePath, cfg.Path)
 	})
 
 	t.Run("should return error if config validation fails", func(t *testing.T) {
 		tempDir := t.TempDir()
-		_ = testconfig.CreateConfigFile(t, tempDir, testconfig.InvalidCoverageThresholdYaml)
+		configFilePath := testconfig.CreateConfigFile(t, tempDir, testconfig.InvalidCoverageThresholdYaml)
 
 		t.Chdir(tempDir)
 		cfg, err := Load()
 		require.Error(t, err)
-		require.Nil(t, cfg)
-		require.Contains(t, err.Error(), "coverage-threshold must be between 0 and 100")
+		require.NotEmpty(t, cfg)
+		require.Equal(t, configFilePath, cfg.Path)
+		require.Contains(t, err.Error(), "must be between 0 and 100")
 	})
 
 	t.Run("should return error if config file is empty", func(t *testing.T) {
 		tempDir := t.TempDir()
-		_ = testconfig.CreateConfigFile(t, tempDir, testconfig.InvalidEmptyYaml)
+		configFilePath := testconfig.CreateConfigFile(t, tempDir, testconfig.InvalidEmptyYaml)
 
 		t.Chdir(tempDir)
 		cfg, err := Load()
 		require.Error(t, err)
-		require.Nil(t, cfg)
 		require.ErrorIs(t, err, ErrConfigFileEmpty)
+		require.NotEmpty(t, cfg)
+		require.Equal(t, configFilePath, cfg.Path)
 	})
 }
 
 // Tests for [Validate] function.
 func Test_Validate(t *testing.T) {
+	validationErr := &ValidationError{}
+	coverageErr := &validate.CoverageThresholdError{}
+
 	t.Run("should return no error for valid config", func(t *testing.T) {
 		cfg := &DefaultConfig
 		err := Validate(cfg)
@@ -181,6 +191,7 @@ func Test_Validate(t *testing.T) {
 		}
 		err := Validate(cfg)
 		require.Error(t, err)
+		require.ErrorAs(t, err, &validationErr)
 		require.Contains(t, err.Error(), "unsupported config version")
 	})
 
@@ -190,7 +201,9 @@ func Test_Validate(t *testing.T) {
 		}
 		err := Validate(cfg)
 		require.Error(t, err)
-		require.Contains(t, err.Error(), "coverage-threshold must be between 0 and 100")
+		require.ErrorAs(t, err, &validationErr)
+		require.ErrorAs(t, err, &coverageErr)
+		require.Contains(t, err.Error(), "must be between 0 and 100")
 	})
 
 	t.Run("should return error if coverage-threshold is greater than 100", func(t *testing.T) {
@@ -199,7 +212,20 @@ func Test_Validate(t *testing.T) {
 		}
 		err := Validate(cfg)
 		require.Error(t, err)
-		require.Contains(t, err.Error(), "coverage-threshold must be between 0 and 100")
+		require.ErrorAs(t, err, &validationErr)
+		require.ErrorAs(t, err, &coverageErr)
+		require.Contains(t, err.Error(), "must be between 0 and 100")
+	})
+
+	t.Run("should return error if coverage-threshold is NaN", func(t *testing.T) {
+		cfg := &Config{
+			CoverageThreshold: math.NaN(),
+		}
+		err := Validate(cfg)
+		require.Error(t, err)
+		require.ErrorAs(t, err, &validationErr)
+		require.ErrorAs(t, err, &coverageErr)
+		require.Contains(t, err.Error(), "must not be NaN")
 	})
 
 	t.Run("should return error if go-test.timeout is negative", func(t *testing.T) {

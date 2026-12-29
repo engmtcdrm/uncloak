@@ -6,6 +6,7 @@ import (
 
 	"github.com/engmtcdrm/uncloak/internal/analyzer"
 	"github.com/engmtcdrm/uncloak/internal/config"
+	"github.com/engmtcdrm/uncloak/internal/config/validate"
 	"github.com/engmtcdrm/uncloak/internal/header"
 	"github.com/engmtcdrm/uncloak/internal/styles"
 	"github.com/spf13/cobra"
@@ -74,6 +75,13 @@ func (c *cmd) ValidateFlags(cmd *cobra.Command, _ []string) error {
 		return errGitTargetRef
 	}
 
+	if cmd.Flags().Changed(coverageThresholdFlagName) {
+		err := validate.CoverageThreshold(c.coverageThreshold)
+		if err != nil {
+			return fmt.Errorf("%w: %w", errCoverageThreshold, err)
+		}
+	}
+
 	return nil
 }
 
@@ -83,6 +91,13 @@ func (c *cmd) ValidateFlags(cmd *cobra.Command, _ []string) error {
 func (c *cmd) loadConfig(cmd *cobra.Command) (*config.Config, error) {
 	cfg, err := config.Load()
 	if err != nil {
+		if cfg != nil && cfg.Path != "" {
+			fmt.Printf("%s Failed to load configuration file %s\n\n",
+				styles.Cross,
+				styles.RedBold(cfg.Path),
+			)
+		}
+
 		return nil, err
 	}
 
@@ -95,7 +110,12 @@ func (c *cmd) loadConfig(cmd *cobra.Command) (*config.Config, error) {
 
 	c.handleFlags(cfg, cmd)
 
+	// Validate the configuration after merging flags into it.
 	if err := config.Validate(cfg); err != nil {
+		fmt.Printf("%s Failed to validate configuration after merging flags into configuration\n\n",
+			styles.Cross,
+		)
+
 		return nil, err
 	}
 

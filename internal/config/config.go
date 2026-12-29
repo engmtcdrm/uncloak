@@ -16,6 +16,7 @@ import (
 	"github.com/bmatcuk/doublestar/v4"
 	"github.com/goccy/go-yaml"
 
+	"github.com/engmtcdrm/uncloak/internal/config/validate"
 	"github.com/engmtcdrm/uncloak/internal/gitdiff"
 	"github.com/engmtcdrm/uncloak/internal/gocover"
 )
@@ -53,11 +54,18 @@ type Config struct {
 // ValidationError represents an error related to the configuration validation.
 type ValidationError struct {
 	Message string
+	Cause   error
 }
 
 // Error implements the error interface for [ValidationError].
 func (e *ValidationError) Error() string {
 	return "config validation: " + e.Message
+}
+
+// Unwrap implements the unwrap method for [ValidationError], returning the
+// underlying cause.
+func (e *ValidationError) Unwrap() error {
+	return e.Cause
 }
 
 // IsExclusionFile checks if the given file matches any of the exclusion
@@ -81,22 +89,22 @@ func (cfg *Config) IsExclusionFile(file string) bool {
 // a Config struct.
 func Load() (*Config, error) {
 	for _, name := range validFilenames {
-		data, err := os.ReadFile(name)
-		if os.IsNotExist(err) {
-			continue
-		}
-		if err != nil {
-			return nil, err
-		}
-
 		path, err := filepath.Abs(name)
 		if err != nil {
 			return nil, err
 		}
 
+		data, err := os.ReadFile(path)
+		if os.IsNotExist(err) {
+			continue
+		}
+		if err != nil {
+			return &Config{Path: path}, err
+		}
+
 		cfg, err := load(bytes.NewReader(data))
 		if err != nil {
-			return nil, err
+			return &Config{Path: path}, err
 		}
 
 		cfg.Path = path
@@ -122,9 +130,12 @@ func Validate(cfg *Config) error {
 		return &ValidationError{Message: message}
 	}
 
-	if cfg.CoverageThreshold < 0.0 || cfg.CoverageThreshold > 100.0 {
-		message := fmt.Sprintf("coverage-threshold must be between 0 and 100, got %f", cfg.CoverageThreshold)
-		return &ValidationError{Message: message}
+	err := validate.CoverageThreshold(cfg.CoverageThreshold)
+	if err != nil {
+		return &ValidationError{
+			Message: "coverage-threshold: " + err.Error(),
+			Cause:   err,
+		}
 	}
 
 	if cfg.GoTestOptions.Timeout < 0 {
