@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- feat: added used config file path to terminal output ([#55](https://github.com/engmtcdrm/uncloak/pull/55))
+
 ### Changed
 
 - feat: added config files to git diff analysis to allow for coverage checks on configuration changes ([#54](https://github.com/engmtcdrm/uncloak/pull/54))

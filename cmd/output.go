@@ -12,8 +12,10 @@ import (
 
 	pp "github.com/engmtcdrm/go-prettyprint/v2"
 	"github.com/engmtcdrm/uncloak/internal/analyzer"
-	"github.com/engmtcdrm/uncloak/internal/colors"
+	"github.com/engmtcdrm/uncloak/internal/config"
 	"github.com/engmtcdrm/uncloak/internal/goast"
+	"github.com/engmtcdrm/uncloak/internal/styles"
+	"github.com/goccy/go-yaml"
 )
 
 const (
@@ -207,6 +209,25 @@ func formatUncoveredLine(maxLineDigits int, lineNbr int, lineContent string) str
 	)
 }
 
+// outputConfig prints the configuration settings if debug mode is enabled.
+func outputConfig(cfg *config.Config) error {
+	if cfg.Debug {
+		if cfg.Path != "" {
+			fmt.Println()
+		}
+
+		fmt.Printf("Configuration Settings:\n\n")
+		data, err := yaml.MarshalWithOptions(cfg, yaml.IndentSequence(true))
+		if err != nil {
+			return err
+		}
+
+		fmt.Printf("%s\n", pp.Cyan(string(data)))
+	}
+
+	return nil
+}
+
 // outputSummary writes a summary of the coverage report to the specified output
 // file in JSON format.
 func outputSummary(report *analyzer.Report, summaryFilePath string, coverageThreshold float64) error {
@@ -315,7 +336,7 @@ func outputUncoveredLines(report *analyzer.Report, outputFilePath string, linesO
 		defer outputFile.Close() //nolint:errcheck
 	}
 
-	fmt.Printf("%s\n\n", colors.LightGreen("Missing coverage:"))
+	fmt.Printf("%s\n\n", styles.LightGreen("Missing coverage:"))
 
 	uncoveredFiles := report.UncoveredFiles()
 
