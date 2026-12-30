@@ -46,6 +46,8 @@ Supported file names:
 
 If no config file is present, `uncloak` uses built-in defaults. Empty config files are rejected.
 
+Changes to either config filename trigger coverage processing, as do changes to Go files, `go.mod`, or `go.sum`. If none of these files has a tracked diff, coverage processing is skipped.
+
 ### Default configuration
 
 ```yaml

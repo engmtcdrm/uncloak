@@ -40,11 +40,13 @@ func Run(ctx context.Context, opts Options) (*Results, error) {
 }
 
 // cmdArgsToString converts a slice of command-line arguments into a single
-// string, quoting any arguments that match entries in the [goFileFilters].
+// string, quoting pathspec arguments.
 func cmdArgsToString(cmdArgs []string) string {
 	quotedCmdArgs := make([]string, len(cmdArgs))
+	separator := slices.Index(cmdArgs, pathSpecSeparator)
+
 	for i, arg := range cmdArgs {
-		if slices.Contains(goFileFilters, arg) {
+		if separator >= 0 && i > separator {
 			quotedCmdArgs[i] = fmt.Sprintf("'%s'", arg)
 			continue
 		}

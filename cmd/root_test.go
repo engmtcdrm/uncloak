@@ -21,7 +21,7 @@ func Test_Execute(t *testing.T) {
 	initValidCmd := func(t *testing.T) {
 		t.Helper()
 
-		rootCmd = newRootCmd()
+		rootCmd, _ = newRootCmd()
 
 		err := rootCmd.Flags().Set("target-ref", gitdiff.LocalMain)
 		require.NoError(t, err)
@@ -56,7 +56,7 @@ func Test_Execute(t *testing.T) {
 	t.Run("should return error if target-ref is not set", func(t *testing.T) {
 		_, _ = testutils.SetOutputStreams(t)
 
-		rootCmd = newRootCmd()
+		rootCmd, _ = newRootCmd()
 		err := Execute()
 		require.Error(t, err)
 		require.ErrorIs(t, err, errGitTargetRef)
@@ -73,12 +73,13 @@ func Test_init(t *testing.T) {
 // Tests for [newRootCmd] function.
 func Test_newRootCmd(t *testing.T) {
 	t.Run("should return a non-nil root command", func(t *testing.T) {
-		cmd := newRootCmd()
+		rootCmd, cmd := newRootCmd()
+		require.NotNil(t, rootCmd)
 		require.NotNil(t, cmd)
-		assert.Equal(t, app.Name, cmd.Use)
-		assert.Equal(t, app.ShortDesc, cmd.Short)
-		assert.Equal(t, app.LongDesc, cmd.Long)
-		assert.Equal(t, app.Name+" -t main", cmd.Example)
-		assert.Equal(t, app.Version, cmd.Version)
+		assert.Equal(t, app.Name, rootCmd.Use)
+		assert.Equal(t, app.ShortDesc, rootCmd.Short)
+		assert.Equal(t, app.LongDesc, rootCmd.Long)
+		assert.Equal(t, app.Name+" -t main", rootCmd.Example)
+		assert.Equal(t, app.Version, rootCmd.Version)
 	})
 }

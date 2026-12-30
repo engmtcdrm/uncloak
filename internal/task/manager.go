@@ -9,9 +9,8 @@ import (
 	"time"
 	"unicode/utf8"
 
-	"github.com/engmtcdrm/go-ansi"
-	pp "github.com/engmtcdrm/go-prettyprint"
-	"github.com/engmtcdrm/uncloak/internal/colors"
+	"github.com/engmtcdrm/go-ansi/v2"
+	"github.com/engmtcdrm/uncloak/internal/styles"
 	"golang.org/x/term"
 )
 
@@ -164,17 +163,15 @@ func renderTasks(tasks []*Task, previousLines, terminalWidth int) string {
 // styleTaskStatus returns the styled status and duration of a task based on its
 // current status.
 func styleTaskStatus(task *Task) (styledStatus string, styledDuration string) {
-	styledDuration = pp.Bold(task.Duration())
-
 	switch task.Status() {
 	case Finished:
-		return pp.Bold(colors.Green("✓")), colors.Green(styledDuration)
+		return styles.Checkmark, styles.GreenBold(task.Duration())
 	case Error:
-		return pp.Bold(pp.Red("✗")), pp.Red(styledDuration)
+		return styles.Cross, styles.RedBold(task.Duration())
 	case Warning:
-		return pp.Bold(pp.Yellow("!")), pp.Yellow(styledDuration)
+		return styles.Exclamation, styles.YellowBold(task.Duration())
 	default:
-		return " ", pp.Dim(styledDuration)
+		return " ", styles.DimBold(task.Duration())
 	}
 }
 

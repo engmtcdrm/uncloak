@@ -5,9 +5,10 @@ import (
 	"fmt"
 
 	"github.com/engmtcdrm/uncloak/internal/analyzer"
-	"github.com/engmtcdrm/uncloak/internal/colors"
 	"github.com/engmtcdrm/uncloak/internal/config"
+	"github.com/engmtcdrm/uncloak/internal/config/validate"
 	"github.com/engmtcdrm/uncloak/internal/header"
+	"github.com/engmtcdrm/uncloak/internal/styles"
 	"github.com/spf13/cobra"
 )
 
@@ -30,14 +31,8 @@ type cmd struct {
 func (c *cmd) Run(cmd *cobra.Command, _ []string) error {
 	header.PrintHeader()
 
-	cfg, err := config.Load()
+	cfg, err := c.loadConfig(cmd)
 	if err != nil {
-		return err
-	}
-
-	c.handleFlags(cfg, cmd)
-
-	if err := config.Validate(cfg); err != nil {
 		return err
 	}
 
@@ -52,7 +47,7 @@ func (c *cmd) Run(cmd *cobra.Command, _ []string) error {
 
 	if c.verbose {
 		if len(report.GoCoverageReport.RawTestOutput) > 0 {
-			fmt.Printf("%s\n\n", colors.LightGreen("Go Test Output:"))
+			fmt.Printf("%s\n\n", styles.LightGreen("Go Test Output:"))
 			fmt.Println(string(report.GoCoverageReport.RawTestOutput))
 		}
 	}
@@ -66,8 +61,8 @@ func (c *cmd) Run(cmd *cobra.Command, _ []string) error {
 	}
 
 	fmt.Printf("New code coverage %s is equal to or above the minimum required %s\n",
-		colors.Greenf(floatFormat, report.CoveragePercent()),
-		colors.Greenf(floatFormat, cfg.CoverageThreshold),
+		styles.Greenf(floatFormat, report.CoveragePercent()),
+		styles.Greenf(floatFormat, cfg.CoverageThreshold),
 	)
 
 	return nil
@@ -80,7 +75,55 @@ func (c *cmd) ValidateFlags(cmd *cobra.Command, _ []string) error {
 		return errGitTargetRef
 	}
 
+	if cmd.Flags().Changed(coverageThresholdFlagName) {
+		err := validate.CoverageThreshold(c.coverageThreshold)
+		if err != nil {
+			return fmt.Errorf("%w: %w", errCoverageThreshold, err)
+		}
+	}
+
 	return nil
+}
+
+// loadConfig loads the configuration file, if available, and applies any
+// command-line flags that were set. It validates the configuration and outputs
+// it if debug mode is enabled.
+func (c *cmd) loadConfig(cmd *cobra.Command) (*config.Config, error) {
+	cfg, err := config.Load()
+	if err != nil {
+		if cfg != nil && cfg.Path != "" {
+			fmt.Printf("%s Failed to load configuration file %s\n\n",
+				styles.Cross,
+				styles.RedBold(cfg.Path),
+			)
+		}
+
+		return nil, err
+	}
+
+	if cfg.Path != "" {
+		fmt.Printf("%s Loaded configuration file %s\n",
+			styles.Checkmark,
+			styles.GreenBold(cfg.Path),
+		)
+	}
+
+	c.handleFlags(cfg, cmd)
+
+	// Validate the configuration after merging flags into it.
+	if err := config.Validate(cfg); err != nil {
+		fmt.Printf("%s Failed to validate configuration after merging flags into configuration\n\n",
+			styles.Cross,
+		)
+
+		return nil, err
+	}
+
+	if err := outputConfig(cfg); err != nil {
+		return nil, err
+	}
+
+	return cfg, nil
 }
 
 // handleFlags updates the configuration based on the command-line flags that

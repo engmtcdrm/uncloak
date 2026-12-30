@@ -36,10 +36,10 @@ const (
 var rootCmd *cobra.Command
 
 func init() {
-	rootCmd = newRootCmd()
+	rootCmd, _ = newRootCmd()
 }
 
-func newRootCmd() *cobra.Command {
+func newRootCmd() (*cobra.Command, *cmd) {
 	c := &cmd{}
 
 	rootCmd = &cobra.Command{
@@ -63,7 +63,7 @@ func newRootCmd() *cobra.Command {
 	rootCmd.Flags().StringVarP(&c.summaryFile, summaryFlagName, "s", "", summaryUsage)
 	rootCmd.Flags().BoolVarP(&c.verbose, verboseFlagName, "v", false, verboseUsage)
 
-	return rootCmd
+	return rootCmd, c
 }
 
 // Execute executes the root command.

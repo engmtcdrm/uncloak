@@ -4,11 +4,12 @@ import (
 	"errors"
 	"fmt"
 
-	pp "github.com/engmtcdrm/go-prettyprint"
+	pp "github.com/engmtcdrm/go-prettyprint/v2"
 )
 
 var (
-	errGitTargetRef = errors.New("flag -t/--target-ref is required. This should be the target reference to compare against, e.g. a branch name or commit hash")
+	errGitTargetRef      = errors.New("flag -t/--target-ref is required. This should be the target reference to compare against, e.g. a branch name or commit hash")
+	errCoverageThreshold = errors.New("flag -c/--coverage-threshold")
 )
 
 // coverageThresholdError indicates that the new code coverage is below the

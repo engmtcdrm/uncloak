@@ -5,7 +5,7 @@ import (
 	"path/filepath"
 	"testing"
 
-	pp "github.com/engmtcdrm/go-prettyprint"
+	pp "github.com/engmtcdrm/go-prettyprint/v2"
 	"github.com/engmtcdrm/uncloak/internal/testing/testgit"
 	"github.com/stretchr/testify/require"
 )
