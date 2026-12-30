@@ -2,7 +2,6 @@ package cmd
 
 import (
 	"encoding/json"
-	"math"
 	"os"
 	"path/filepath"
 	"testing"
@@ -212,8 +211,7 @@ func Test_cmd_Run(t *testing.T) {
 		_, _ = testrepo.InitWithFileCopy(t.Context(), t)
 		localRootCmd, c := newRootCmd()
 
-		summaryTempDir := t.TempDir()
-		summaryFilePath := filepath.Join(summaryTempDir, "summary.json")
+		summaryFilePath := t.TempDir()
 		c.summaryFile = summaryFilePath
 		err := localRootCmd.Flags().Set("summary", summaryFilePath)
 		require.NoError(t, err)
@@ -222,17 +220,15 @@ func Test_cmd_Run(t *testing.T) {
 		err = localRootCmd.Flags().Set("target-ref", testrepo.NewBranchName)
 		require.NoError(t, err)
 
-		// Force error to happen during json marshalling by setting
-		// coverageThreshold to NaN
-		c.coverageThreshold = math.NaN()
-		err = localRootCmd.Flags().Set("coverage-threshold", "NaN")
+		c.coverageThreshold = 25
+		err = localRootCmd.Flags().Set("coverage-threshold", "25")
 		require.NoError(t, err)
 
-		err = c.Run(localRootCmd, []string{})
-		require.Error(t, err)
+		var pathErr *os.PathError
 
-		_, err = os.ReadFile(summaryFilePath)
-		require.Error(t, err, "expected summary file not to exist")
+		err = c.Run(localRootCmd, []string{})
+		require.ErrorAs(t, err, &pathErr)
+		require.Equal(t, summaryFilePath, pathErr.Path)
 	})
 }
 
