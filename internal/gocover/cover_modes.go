@@ -5,6 +5,7 @@ import "slices"
 // CoverMode represents the coverage mode used by the Go test coverage tool.
 type CoverMode string
 
+// String returns the string representation of the [CoverMode].
 func (m CoverMode) String() string {
 	return string(m)
 }
