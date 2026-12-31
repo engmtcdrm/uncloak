@@ -81,16 +81,17 @@ func Test_Load(t *testing.T) {
 		tempDir := t.TempDir()
 		configPath := testconfig.CreateConfigFile(t, tempDir, testconfig.ValidGoTestOptionsYaml)
 
+		goTestOptions := gocover.DefaultOptions
+		goTestOptions.Count = 3
+		goTestOptions.Timeout = 30 * time.Second
+		goTestOptions.Verbose = true
+
 		expectedConfig := &Config{
 			Version:           0,
 			CoverageThreshold: DefaultConfig.CoverageThreshold,
-			GoTestOptions: gocover.Options{
-				Count:   3,
-				Timeout: 30 * time.Second,
-				Verbose: true,
-			},
-			GitDiffOptions: DefaultConfig.GitDiffOptions,
-			Path:           configPath,
+			GoTestOptions:     goTestOptions,
+			GitDiffOptions:    DefaultConfig.GitDiffOptions,
+			Path:              configPath,
 		}
 
 		t.Chdir(tempDir)
