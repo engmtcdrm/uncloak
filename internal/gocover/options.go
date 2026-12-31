@@ -11,6 +11,8 @@ var DefaultOptions = Options{}
 // Options represents the configuration options for Go coverage analysis.
 type Options struct {
 	Count   int           `yaml:"count"`   // Number of times to run the tests for coverage analysis.
+	Mode    Mode          `yaml:"mode"`    // Coverage mode for the analysis (e.g., set, count, atomic).
+	Race    bool          `yaml:"race"`    // Enable race detection for the coverage analysis.
 	Timeout time.Duration `yaml:"timeout"` // Timeout duration for the coverage analysis.
 	Verbose bool          `yaml:"verbose"` // Enable verbose output for the coverage analysis.
 }
