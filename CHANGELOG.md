@@ -14,6 +14,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Changed
 
 - feat: added config files to git diff analysis to allow for coverage checks on configuration changes ([#54](https://github.com/engmtcdrm/uncloak/pull/54))
+- refactor: replaced github.com/google/uuid with standard uuid package ([#56](https://github.com/engmtcdrm/uncloak/pull/56))
 
 ## [v0.8.0] - 2026-12-05
 
