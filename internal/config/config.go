@@ -148,7 +148,7 @@ func Validate(cfg *Config) error {
 			validModes.WriteString(mode.String())
 		}
 
-		message := fmt.Sprintf("go-test.mode is not empty and must be one of %s, got %q", validModes.String(), cfg.GoTestOptions.CoverMode)
+		message := fmt.Sprintf("go-test.cover-mode is not empty and must be one of %s, got %q", validModes.String(), cfg.GoTestOptions.CoverMode)
 		return &ValidationError{Message: message}
 	}
 
