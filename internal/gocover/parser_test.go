@@ -102,7 +102,7 @@ test.com/testmodule/file2.go:30.3,40.4 2 0
 		results, err := p.parseCoverageData(r)
 		require.NoError(t, err)
 		require.NotNil(t, results)
-		require.Equal(t, ModeSet, results.Mode)
+		require.Equal(t, CoverModeSet, results.Mode)
 		require.Len(t, results.CoveredLines, 2)
 	})
 
@@ -172,7 +172,7 @@ test.com/testmodule/file2.go:30.3,40.4 2 0
 		results, err := p.parseCoverageProfile(tempFile)
 		require.NoError(t, err)
 		require.NotNil(t, results)
-		require.Equal(t, ModeSet, results.Mode)
+		require.Equal(t, CoverModeSet, results.Mode)
 		require.Len(t, results.CoveredLines, 2)
 	})
 }
@@ -253,7 +253,7 @@ func Test_parser_parseLines(t *testing.T) {
 		profile, err := p.parseLines(lines)
 		require.NoError(t, err)
 		require.NotNil(t, profile)
-		require.Equal(t, ModeSet, profile.Mode)
+		require.Equal(t, CoverModeSet, profile.Mode)
 		require.Len(t, profile.CoveredLines, 2)
 	})
 

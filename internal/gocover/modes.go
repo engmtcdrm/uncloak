@@ -2,45 +2,45 @@ package gocover
 
 import "slices"
 
-// Mode represents the coverage mode used by the Go test coverage tool.
-type Mode string
+// CoverMode represents the coverage mode used by the Go test coverage tool.
+type CoverMode string
 
-func (m Mode) String() string {
+func (m CoverMode) String() string {
 	return string(m)
 }
 
 const (
-	// ModeAtomic represents the atomic coverage mode.
-	ModeAtomic Mode = "atomic"
+	// CoverModeAtomic represents the atomic coverage mode.
+	CoverModeAtomic CoverMode = "atomic"
 
-	// ModeCount represents the count coverage mode.
-	ModeCount Mode = "count"
+	// CoverModeCount represents the count coverage mode.
+	CoverModeCount CoverMode = "count"
 
-	// ModeSet represents the set coverage mode.
-	ModeSet Mode = "set"
+	// CoverModeSet represents the set coverage mode.
+	CoverModeSet CoverMode = "set"
 )
 
-var validModes = []Mode{
-	ModeAtomic,
-	ModeCount,
-	ModeSet,
+var validCoverModes = []CoverMode{
+	CoverModeAtomic,
+	CoverModeCount,
+	CoverModeSet,
 }
 
-// IsValidMode checks if the given mode is a valid coverage mode.
-func IsValidMode(mode Mode) bool {
-	return slices.Contains(validModes, mode)
+// IsValidCoverMode checks if the given coverage mode is valid.
+func IsValidCoverMode(coverMode CoverMode) bool {
+	return slices.Contains(validCoverModes, coverMode)
 }
 
-// ValidModes returns a slice of all valid coverage modes.
-func ValidModes() []Mode {
-	return validModes
+// ValidCoverModes returns a slice of all valid coverage modes.
+func ValidCoverModes() []CoverMode {
+	return validCoverModes
 }
 
-// parseMode validates and parses the coverage mode string.
-func parseMode(mode string) (Mode, error) {
-	if !IsValidMode(Mode(mode)) {
+// parseCoverMode validates and parses the coverage mode string.
+func parseCoverMode(mode string) (CoverMode, error) {
+	if !IsValidCoverMode(CoverMode(mode)) {
 		return "", ErrInvalidMode
 	}
 
-	return Mode(mode), nil
+	return CoverMode(mode), nil
 }

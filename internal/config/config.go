@@ -138,9 +138,9 @@ func Validate(cfg *Config) error {
 		}
 	}
 
-	if cfg.GoTestOptions.Mode != "" && !gocover.IsValidMode(cfg.GoTestOptions.Mode) {
+	if cfg.GoTestOptions.CoverMode != "" && !gocover.IsValidCoverMode(cfg.GoTestOptions.CoverMode) {
 		var validModes bytes.Buffer
-		for i, mode := range gocover.ValidModes() {
+		for i, mode := range gocover.ValidCoverModes() {
 			if i > 0 {
 				validModes.WriteString(", ")
 			}
@@ -148,7 +148,7 @@ func Validate(cfg *Config) error {
 			validModes.WriteString(mode.String())
 		}
 
-		message := fmt.Sprintf("go-test.mode is not empty and must be one of %s, got %q", validModes.String(), cfg.GoTestOptions.Mode)
+		message := fmt.Sprintf("go-test.mode is not empty and must be one of %s, got %q", validModes.String(), cfg.GoTestOptions.CoverMode)
 		return &ValidationError{Message: message}
 	}
 
