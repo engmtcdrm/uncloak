@@ -3,8 +3,7 @@ package task
 import (
 	"sync"
 	"time"
-
-	"github.com/google/uuid"
+	"uuid"
 )
 
 // Task represents a unit of work with a name, message, status, and timing
