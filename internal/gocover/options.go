@@ -6,7 +6,9 @@ import (
 )
 
 // DefaultOptions provides the default configuration for the go test command.
-var DefaultOptions = Options{}
+var DefaultOptions = Options{
+	Mode: ModeSet,
+}
 
 // Options represents the configuration options for Go coverage analysis.
 type Options struct {
@@ -28,6 +30,14 @@ func optionsToArgs(opts *Options) []string {
 
 	if opts.Count > 0 {
 		args = append(args, "-count", fmt.Sprintf("%d", opts.Count))
+	}
+
+	if opts.Mode != "" {
+		args = append(args, "-covermode", opts.Mode.String())
+	}
+
+	if opts.Race {
+		args = append(args, "-race")
 	}
 
 	if opts.Timeout > 0 {
