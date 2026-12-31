@@ -6,7 +6,7 @@ import "sort"
 // coverage mode, the lines of code with coverage information, and the raw test
 // output.
 type Profile struct {
-	Mode          Mode
+	Mode          CoverMode
 	Lines         []Line
 	CoveredLines  map[string]map[int]bool
 	RawTestOutput []byte

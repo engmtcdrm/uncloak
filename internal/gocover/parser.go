@@ -88,7 +88,7 @@ func (p *parser) parseLines(lines []string) (*Profile, error) {
 
 	if after, ok := strings.CutPrefix(lines[0], "mode: "); ok {
 		var err error
-		profile.Mode, err = parseMode(after)
+		profile.Mode, err = parseCoverMode(after)
 		if err != nil {
 			return nil, fmt.Errorf("%w: %w", ErrInvalidCoverageFile, err)
 		}

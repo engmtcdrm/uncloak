@@ -34,6 +34,22 @@ func Test_optionsToArgs(t *testing.T) {
 		require.Empty(t, args)
 	})
 
+	t.Run("should return slice with cover-mode argument when cover-mode is set", func(t *testing.T) {
+		opts := &Options{CoverMode: CoverModeCount}
+		expectedArgs := []string{"-covermode", "count"}
+
+		args := optionsToArgs(opts)
+		require.Equal(t, expectedArgs, args)
+	})
+
+	t.Run("should return slice with race argument when race is true", func(t *testing.T) {
+		opts := &Options{Race: true}
+		expectedArgs := []string{"-race"}
+
+		args := optionsToArgs(opts)
+		require.Equal(t, expectedArgs, args)
+	})
+
 	t.Run("should return slice with timeout argument when timeout is set", func(t *testing.T) {
 		opts := &Options{Timeout: 30 * time.Second}
 		expectedArgs := []string{"-timeout", "30s"}
