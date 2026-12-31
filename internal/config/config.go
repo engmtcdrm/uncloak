@@ -138,6 +138,20 @@ func Validate(cfg *Config) error {
 		}
 	}
 
+	if cfg.GoTestOptions.Mode != "" && !gocover.IsValidMode(cfg.GoTestOptions.Mode) {
+		var validModes bytes.Buffer
+		for i, mode := range gocover.ValidModes() {
+			if i > 0 {
+				validModes.WriteString(", ")
+			}
+
+			validModes.WriteString(mode.String())
+		}
+
+		message := fmt.Sprintf("go-test.mode is not empty and must be one of %s, got %q", validModes.String(), cfg.GoTestOptions.Mode)
+		return &ValidationError{Message: message}
+	}
+
 	if cfg.GoTestOptions.Timeout < 0 {
 		message := fmt.Sprintf("go-test.timeout must be non-negative, got %v", cfg.GoTestOptions.Timeout)
 		return &ValidationError{Message: message}
